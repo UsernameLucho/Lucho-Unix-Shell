@@ -2,8 +2,8 @@
 // Created by luca-seltzer on 10/9/26.
 //
 
-#ifndef CAP_JOBS_H
-#define CAP_JOBS_H
+#ifndef JOBS_H
+#define JOBS_H
 #include <vector>
 using namespace std;
 struct job {
@@ -11,17 +11,18 @@ struct job {
     int pid;
     char name[100];
 };
-class Jobs {
+class JobList {
 public:
+    vector<job> jobs;
     void AddJob(int pid, char name[100]);
     void RemoveJob(int pid);
     void UpdateJobStatus();
     void PrintJobs();
     void HandleFinishedJobs();
 private:
-    vector<job> jobs;
+    
 
 };
 
 
-#endif //CAP_JOBS_H
+#endif //JOBS_H

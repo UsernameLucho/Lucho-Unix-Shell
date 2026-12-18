@@ -1,0 +1,13 @@
+total 88
+-rw-r--r-- 1 luca-seltzer luca-seltzer     0 Dec 17 20:16 -l
+-rw-r--r-- 1 luca-seltzer luca-seltzer     0 Dec 17 22:12 <<
+-rw-rw-r-- 1 luca-seltzer luca-seltzer   919 Oct 10 18:51 Arguments.cpp
+-rw-rw-r-- 1 luca-seltzer luca-seltzer   482 Dec 17 13:49 Arguments.h
+-rw-rw-r-- 1 luca-seltzer luca-seltzer   898 Dec 17 13:45 Jobs.cpp
+-rw-rw-r-- 1 luca-seltzer luca-seltzer   414 Dec 17 22:12 Jobs.h
+-rwxrwxr-x 1 luca-seltzer luca-seltzer 52096 Dec 17 22:36 a.out
+-rw-rw-r-- 1 luca-seltzer luca-seltzer  4209 Dec 17 22:36 main.cpp
+-rw-rw-r-- 1 luca-seltzer luca-seltzer     0 Dec 17 22:37 output.txt
+-rw-rw-r-- 1 luca-seltzer luca-seltzer    18 Dec 17 22:25 redirect.txt
+-rw-rw-r-- 1 luca-seltzer luca-seltzer    66 Dec 17 22:14 test.txt
+-rw-rw-r-- 1 luca-seltzer luca-seltzer    32 Dec 17 22:23 test2.txt

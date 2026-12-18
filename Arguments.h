@@ -2,8 +2,8 @@
 // Created by luca-seltzer on 10/2/26.
 //
 
-#ifndef CAP_ARGUMENTS_H
-#define CAP_ARGUMENTS_H
+#ifndef ARGUMENTS_H
+#define ARGUMENTS_H
 #include <vector>
 #include <string>
 #include <ctype.h>
@@ -12,6 +12,7 @@
 using namespace std;
 class Arguments {
 public:
+    vector<char*> args;
     Arguments();
     ~Arguments();
     char ** GetArgs();
@@ -22,8 +23,8 @@ public:
     void ParseArgs(char * str);
     void ClearArgs();
 private:
-    vector<char*> args;
+    
 };
 
 
-#endif //CAP_ARGUMENTS_H
+#endif //ARGUMENTS_H

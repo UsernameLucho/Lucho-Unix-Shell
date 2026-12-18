@@ -4,16 +4,29 @@
 #include <sys/wait.h>
 #include <stdlib.h>
 #include <string>
+#include <fcntl.h>
 #include "Arguments.h"
 #include  "Jobs.h"
 #define SIZE 1024
 extern char **environ;		/* environment info */
 using namespace std;
+int checkArgs(vector<char*> args, char * target){
+    int position = 0;
+    for (char * arg : args) {
+        if (arg == nullptr) break;
+        if(strcmp(arg, target) == 0){
+            return position;
+        }
+        position ++;
+    }
+    return -1;
+}
 int main(int argc, char **argv){
     //int size;
     //char *argvNew[5];
+    int match;
     Arguments args;
-    Jobs jobs;
+    JobList jobs;
     int pid;
     char input[SIZE];
     for (int i = 0; i < SIZE; i++) {
@@ -50,6 +63,61 @@ int main(int argc, char **argv){
             char s[100];
             chdir(args.GetLastArg());
             printf("%s\n", getcwd(s, 100));
+        }
+        // redirect
+        else if((match = checkArgs(args.args, "<")) > -1){
+            
+            if ((pid = fork()) < 0) {
+                cerr << "Fork error\n";
+                exit(1);
+            }
+            else if (pid == 0) {
+                /* child process */
+                int fd = open(args.GetArg(match + 1), O_RDONLY);
+                if(fd<0){perror("open"); exit(1);}
+                if (dup2(fd, STDIN_FILENO) == -1) {
+                    perror("dup2");
+                    exit(1);
+                }
+                close(fd);
+                args.args[match] = nullptr;
+                if (execvp(args.GetFirstArg(), args.GetArgs()) < 0) {
+                    cerr << "Execve error\n";
+                    exit(1);
+                }
+            }
+            else {
+                /* parent */
+                waitpid(pid, 0, 0);		/* wait for the child to finish */
+            }
+        }
+        //redirect other way
+        else if((match = checkArgs(args.args, ">")) > -1){
+             
+            if ((pid = fork()) < 0) {
+                cerr << "Fork error\n";
+                exit(1);
+            }
+            else if (pid == 0) {
+                /* child process */
+                int fd = open(args.GetArg(match + 1), O_WRONLY | O_CREAT| O_TRUNC, 0644);
+                if(fd<0){perror("open"); exit(1);}
+                if (dup2(fd, STDOUT_FILENO) == -1) {
+                    perror("dup2");
+                    exit(1);
+                }
+                close(fd);
+                args.args[match] = nullptr;
+                if (execvp(args.GetFirstArg(), args.GetArgs()) < 0) {
+                    cerr << "Execve error\n";
+                    exit(1);
+                }
+            }
+            else {
+                /* parent */
+                waitpid(pid, 0, 0);		/* wait for the child to finish */
+            }
+
         }
         else {
             if ((pid = fork()) < 0) {
