@@ -64,6 +64,62 @@ int main(int argc, char **argv){
             chdir(args.GetLastArg());
             printf("%s\n", getcwd(s, 100));
         }
+        else if ((match = checkArgs(args.args, "|")) > -1){
+            int fd[2];
+            if (pipe(fd) == -1) {
+                perror("pipe");
+                return 1;
+            }
+            //fork 1 for ouptut
+            if ((pid = fork()) < 0) {
+                cerr << "Fork error\n";
+                exit(1);
+            }
+            
+            else if (pid == 0) {
+                close(fd[0]);
+                if (dup2(fd[1], STDOUT_FILENO) == -1) {
+                    perror("dup2");
+                    exit(1);
+                }
+                close(fd[1]);
+                args.args[match] = nullptr;
+            
+                /* child process */
+                if (execvp(args.GetFirstArg(), args.GetArgs()) < 0) {
+                    cerr << "Execve error\n";
+                    exit(1);
+                }   
+            }
+            //fork 2 for input
+            if ((pid = fork()) < 0) {
+                cerr << "Fork error\n";
+                exit(1);
+            }
+            else if (pid == 0) {
+                close(fd[1]);
+                if (dup2(fd[0], STDIN_FILENO) == -1) {
+                    perror("dup2");
+                    exit(1);
+                }
+                close(fd[0]);
+                args.args[match] = nullptr;
+                  /* child process */
+                if (execvp(args.args[match+1], args.GetArgs() + match + 1) < 0) {
+                    cerr << "Execve error\n";
+                    exit(1);
+                }   
+
+            }
+            else {
+                close(fd[0]);
+                close(fd[1]);
+                /* parent */
+                waitpid(pid, 0, 0);		/* wait for the child to finish */
+                
+            }
+            
+        }
         else {
             if ((pid = fork()) < 0) {
                 cerr << "Fork error\n";
